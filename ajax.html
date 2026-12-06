@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Transport Pool - AJAX</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jQuery Library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Green Transport Pool</h1>
+        <p>AJAX Program - Using jQuery</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Load Transport Information</h2>
+
+        <p>
+            Click the button below to retrieve information
+            from the data.txt file using jQuery AJAX.
+        </p>
+
+        <button id="loadText">Load Information</button>
+
+        <div id="output">
+            Information will appear here.
+        </div>
+
+        <br>
+
+        <a href="index.html">Back to Home</a>
+
+    </main>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#loadText").click(function() {
+
+                $.ajax({
+                    url: "data.txt",
+                    type: "GET",
+                    dataType: "text",
+
+                    success: function(response) {
+                        $("#output").html(response);
+                    },
+
+                    error: function() {
+                        $("#output").html(
+                            "Error loading the text file."
+                        );
+                    }
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
+<hr>
+
+<h2>Part C - Display JSON Data using getJSON()</h2>
+
+<p>Click the button to retrieve Green Transport Pool details from data.json.</p>
+
+<button id="loadJSON">Load JSON Data</button>
+
+<div id="jsonOutput"></div>
+
+<script>
+    $("#loadJSON").click(function() {
+
+        $.getJSON("data.json", function(data) {
+
+            let output = `
+                <table border="1" cellpadding="10">
+                    <tr>
+                        <th>Field</th>
+                        <th>Details</th>
+                    </tr>
+                    <tr>
+                        <td>Project Name</td>
+                        <td>${data.projectName}</td>
+                    </tr>
+                    <tr>
+                        <td>Purpose</td>
+                        <td>${data.purpose}</td>
+                    </tr>
+                    <tr>
+                        <td>Transport Type</td>
+                        <td>${data.transportType}</td>
+                    </tr>
+                    <tr>
+                        <td>Benefits</td>
+                        <td>${data.benefits}</td>
+                    </tr>
+                </table>
+            `;
+
+            $("#jsonOutput").html(output);
+
+        }).fail(function() {
+            $("#jsonOutput").html("Error loading JSON data.");
+        });
+
+    });
+</script>
+
+<hr>
+
+<h2>Part D - Display JSON Data using parseJSON()</h2>
+
+<p>
+    Click the button to convert JSON text into a
+    JavaScript object and display its values.
+</p>
+
+<button id="parseButton">Parse JSON Data</button>
+
+<div id="parseOutput"></div>
+
+<script>
+    $("#parseButton").click(function() {
+
+        let jsonString = `{
+            "projectName": "Green Transport Pool",
+            "purpose": "To encourage vehicle sharing and reduce traffic.",
+            "transportType": "Carpooling and Bike Pooling",
+            "benefits": "Reduces pollution, fuel consumption and traffic."
+        }`;
+
+        let data = $.parseJSON(jsonString);
+
+        let output = `
+            <h3>Green Transport Pool Details</h3>
+            <ul>
+                <li><b>Project Name:</b> ${data.projectName}</li>
+                <li><b>Purpose:</b> ${data.purpose}</li>
+                <li><b>Transport Type:</b> ${data.transportType}</li>
+                <li><b>Benefits:</b> ${data.benefits}</li>
+            </ul>
+        `;
+
+        $("#parseOutput").html(output);
+
+    });
+</script>
+</main>
